@@ -152,7 +152,7 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
     </div>
     <header class="mast">
       <a class="logo" href="{prefix}index.html" aria-label="Brenham Every Day home"><span class="s top">every</span><span class="b">BRENHAM</span><span class="s bot">day</span></a>{sleigh_svg() if christmas else ''}
-      <p class="sub">The best of what's happening this weekend in and around Brenham</p>
+      <p class="sub">The best of what's happening {'this Christmas season' if christmas else 'this weekend'} in and around Brenham</p>
       {issue_line}
     </header>
   </div>
