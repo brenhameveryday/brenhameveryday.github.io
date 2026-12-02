@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Sacramento&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="../style.css?v=20261117c">
+<link rel="stylesheet" href="../style.css?v=20261202a">
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
 </head>
 <body>
@@ -69,6 +69,7 @@
   </section>
   <div id="filters-here"></div>
 
+  <div class="dayblk" data-end="2026-12-02">
   <h2 class="dayh" id="wed">Wednesday <span class="wxs">upper 70s · mostly cloudy</span></h2>
   <p class="daynote">Christmas month is HERE. Drop your letter to Santa this week!</p>
   <article class="card mini" data-f="kids free brenham"><details><summary><span class="rt">Any time</span><span class="rn"><b>Letters to Santa mailbox</b><span class="rb ka">Kid Approved</span><small>Washington County Chamber, Brenham · Free</small></span><span class="chev" aria-hidden="true"></span></summary><div class="more">
@@ -89,6 +90,8 @@
     <div class="actions"><a class="btn ghost" href="https://www.instagram.com/floydswinelounge/" target="_blank" rel="noopener">Details</a></div>
   </div></details></article>
 
+</div>
+  <div class="dayblk" data-end="2026-12-03">
   <h2 class="dayh" id="thu">Thursday <span class="wxs">upper 70s · storms likely</span></h2>
   <p class="daynote">Storms are in the forecast, so check before you go.</p>
   <article class="card mini" data-f="kids outdoors nearby"><details><summary><span class="rt">10am</span><span class="rn"><b>Tiny Trailblazers</b><span class="rb ka">Kid Approved</span><small>Lake Somerville, Nails Creek Unit · Free with park entry</small></span><span class="chev" aria-hidden="true"></span></summary><div class="more">
@@ -110,6 +113,8 @@
     <div class="actions"><a class="btn ghost" href="https://unitybrenham.org/home-4/a-christmas-carol-a-live-radio-play/" target="_blank" rel="noopener">Details</a></div>
   </div></details></article>
 
+</div>
+  <div class="dayblk" data-end="2026-12-04">
   <h2 class="dayh" id="fri">Friday <span class="wxs">mid 70s · sunny</span></h2>
   <p class="daynote">Christmas Stroll weekend kicks off downtown!</p>
   <article class="card mini" data-f="free brenham"><details><summary><span class="rt">10am</span><span class="rn"><b>Jingle Bell Market</b><small>Ant Street Inn, Brenham · Free</small></span><span class="chev" aria-hidden="true"></span></summary><div class="more">
@@ -157,6 +162,8 @@
     
   </div></details></article>
 
+</div>
+  <div class="dayblk" data-end="2026-12-05">
   <h2 class="dayh" id="sat">Saturday <span class="wxs">upper 70s · showers and storms possible</span></h2>
   <p class="daynote">Christmas Stroll + Lighted Parade day! Downtown roads close in the afternoon and evening (detour maps on the city page).</p>
   <article class="card mini" data-f="kids brenham"><details><summary><span class="rt">8:30am</span><span class="rn"><b>Breakfast with Santa</b><span class="rb ka">Kid Approved</span><small>The Barnhill Center, Brenham · $15 a person</small></span><span class="chev" aria-hidden="true"></span></summary><div class="more">
@@ -231,6 +238,8 @@
     <div class="actions"><a class="btn ghost" href="https://jingle.cityofbrenham.org/" target="_blank" rel="noopener">Details</a></div>
   </div></details></article>
 
+</div>
+  <div class="dayblk" data-end="2026-12-06">
   <h2 class="dayh" id="sun">Sunday <span class="wxs">mid 70s · showers and storms possible</span></h2>
   <p class="daynote">See y&rsquo;all at church! Then a free Grinch morning.</p>
   <article class="card mini" data-f="kids free brenham"><details><summary><span class="rt">10am</span><span class="rn"><b>Grinch Family Morning</b><span class="rb ka">Kid Approved</span><small>Fireman's Park, Brenham · Free</small></span><span class="chev" aria-hidden="true"></span></summary><div class="more">
@@ -243,6 +252,8 @@
     
   </div></details></article>
 
+</div>
+  <details class="pastblk" hidden><summary>Already happened</summary><div class="pastin"></div></details>
   <h2 id="ahead">Plan <span class="s">ahead</span></h2>
   <ul class="small-list">
     <li><b>Cold Nights, Holiday Tunes</b><span class="m">Fri Dec 11, 6pm, Commerce St Lot E, downtown Brenham. A FREE outdoor holiday concert with The Spicolis. Bring chairs! <a href="https://jingle.cityofbrenham.org/" target="_blank" rel="noopener">Details</a></span></li>
@@ -251,7 +262,15 @@
     <li><b>Breakfast with Santa at the Lake</b><span class="m">Sat Dec 19, Overlook Park on Lake Somerville. RSVP by Mon Dec 14!</span></li>
   </ul>
   <p style="margin-top:16px"><a class="btn" href="/christmas/">See every Christmas event</a></p>
-
+<script>(function () {
+  var box = document.querySelector(".pastblk"); if (!box) return;
+  var t = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago" }).format(new Date());
+  var inner = box.querySelector(".pastin"), moved = false;
+  document.querySelectorAll(".dayblk").forEach(function (b) {
+    if (b.parentNode !== inner && b.getAttribute("data-end") < t) { inner.appendChild(b); moved = true; }
+  });
+  if (moved || inner.children.length) box.hidden = false;
+})();</script>
   <footer>
     <h2>Never miss <span class="s">a weekend</span></h2>
     <div class="signup"><h3>Get it in your inbox every Tuesday night</h3><div class="bhform"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="9bd79a0c-a3ea-40ff-a7f8-a820b5fc88b1"></script><a class="btn bhfallback" href="https://brenhameveryday.beehiiv.com/subscribe?utm_source=footer" target="_blank" rel="noopener">Sign me up</a></div><small>Plus the free Brenham Holiday Guide, sent right away.</small></div>
