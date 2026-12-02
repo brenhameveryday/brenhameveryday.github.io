@@ -443,5 +443,25 @@ def build_spotlights(issues):
     open(os.path.join(OUT, "spotlights", "index.html"), "w", encoding="utf-8").write(
         page("Local Spotlights", "Small businesses, farms and makers around Brenham worth knowing.", "../", body, issues))
 
+# Caroline 2026-12-02: never show "Price not listed/posted" on the site. When a price
+# is unknown, leave it off. This pass scrubs every built page so it can't come back.
+_NP = r"[Pp]rices? (?:not|un)\s?(?:listed|posted)(?: yet)?"
+def scrub_prices(h):
+    h = re.sub(r"\s*·\s*" + _NP + r"(?=</small>)", "", h)
+    h = re.sub(r"<(b|span)>" + _NP + r"</\1>", "", h)
+    h = re.sub(r"<(b|span)>" + _NP + r"\s*[,·]\s*(\w)", lambda m: "<%s>%s" % (m.group(1), m.group(2).upper()), h)
+    return h
+
+def scrub_all():
+    for root, _, files in os.walk(OUT):
+        for f in files:
+            if f.endswith(".html"):
+                fp = os.path.join(root, f)
+                h = open(fp, encoding="utf-8").read()
+                h2 = scrub_prices(h)
+                if h2 != h:
+                    open(fp, "w", encoding="utf-8").write(h2)
+
 if __name__ == "__main__":
     main()
+    scrub_all()
