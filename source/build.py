@@ -117,7 +117,7 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Sacramento&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="{prefix}style.css?v=20261117c">
+<link rel="stylesheet" href="{prefix}style.css?v=20261202a">
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
 </head>
 <body{' class="slim"' if slim else ''}>
@@ -285,6 +285,74 @@ def issues_published(issues):
     return [i for i in issues if not i.get("draft")] or issues
 
 
+# Caroline 2026-12-02: past days drop off the top on their own and collect in a closed
+# "Already happened" section below the remaining days. Done at build time (works without JS)
+# and again in the browser each day (America/Chicago), so it stays right between deploys.
+MONTHS = {m: n for n, m in enumerate(["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"], 1)}
+WEEKDAYS = ["monday","tuesday","wednesday","thursday","friday","saturday","sunday"]
+_DAYH = re.compile(r'\n?[ \t]*<h2 class="dayh"[^>]*>(.*?)</h2>', re.S)
+
+def _day_end(label, year, start=None, end=None):
+    """Last date a day heading covers, or None if it isn't a dated day (e.g. 'All season long')."""
+    t = re.sub(r"<span.*?</span>", "", label, flags=re.S)
+    t = re.sub(r"<[^>]+>", "", t).strip().lower()
+    m = re.search(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:\s*(?:to|-|–|&ndash;)\s*(?:(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+)?(\d{1,2}))?", t)
+    if m:
+        mon = MONTHS[(m.group(3) or m.group(1))[:3]]
+        d = int(m.group(4) or m.group(2))
+        return datetime.date(year, mon, d).isoformat()
+    if start and end and t.split()[0:1] and t.split()[0] in WEEKDAYS and len(t.split()) == 1:
+        wd = WEEKDAYS.index(t.split()[0])
+        d = datetime.date.fromisoformat(start)
+        while d.isoformat() <= end:
+            if d.weekday() == wd:
+                return d.isoformat()
+            d += datetime.timedelta(days=1)
+    return None
+
+def fold_past(body, today, year=2026, start=None, end=None):
+    """Wrap each dated day section in .dayblk[data-end] and move past ones into a closed
+    'Already happened' box placed right after the last day section."""
+    hs = list(_DAYH.finditer(body))
+    if not hs:
+        return body
+    out, past, i, pos, last = [], [], 0, 0, None
+    for k, h in enumerate(hs):
+        e = _day_end(h.group(1), year, start, end)
+        if e is None:
+            continue
+        # section runs to the next <h2 / <section or the end of the body
+        nm = re.compile(r"<h2|<section").search(body, h.end())
+        stop = nm.start() if nm else len(body)
+        # keep the blank line/indent of the next heading outside the block
+        while stop > h.end() and body[stop - 1] in " \t":
+            stop -= 1
+        out.append(body[pos:h.start()])
+        blk = f'\n  <div class="dayblk" data-end="{e}">{body[h.start():stop]}</div>'
+        if e < today:
+            past.append(blk)
+        else:
+            out.append(blk)
+        pos = stop
+        last = len(out)
+    if last is None:
+        return body
+    box = ('\n  <details class="pastblk"' + ('' if past else ' hidden') + '><summary>Already happened</summary>'
+           '<div class="pastin">' + "".join(past) + '</div></details>\n')
+    out.insert(last, box)
+    out.append(body[pos:])
+    return "".join(out)
+
+PAST_JS = """<script>(function () {
+  var box = document.querySelector(".pastblk"); if (!box) return;
+  var t = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago" }).format(new Date());
+  var inner = box.querySelector(".pastin"), moved = false;
+  document.querySelectorAll(".dayblk").forEach(function (b) {
+    if (b.parentNode !== inner && b.getAttribute("data-end") < t) { inner.appendChild(b); moved = true; }
+  });
+  if (moved || inner.children.length) box.hidden = false;
+})();</script>"""
+
 def main():
     args = sys.argv[1:]
     drafts = "--drafts" in args
@@ -314,10 +382,10 @@ def main():
         d = os.path.join(OUT, i["slug"])
         os.makedirs(d)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(
-            page(title, desc, "../", i["body"], issues, i, preview=i["draft"], pumpkins=i.get("scene_pumpkins", False), spooky=i.get("scene_spooky", False)))
+            page(title, desc, "../", (i["body"] if i["past"] else fold_past(i["body"], today, int(i["start"][:4]), i["start"], i["end"])) + ("" if i["past"] else PAST_JS), issues, i, preview=i["draft"], pumpkins=i.get("scene_pumpkins", False), spooky=i.get("scene_spooky", False)))
     newest = issues_published(issues)[-1]
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(
-        page("Brenham Every Day", "Something to do in Brenham, TX and nearby towns, every weekend.", "", newest["body"],
+        page("Brenham Every Day", "Something to do in Brenham, TX and nearby towns, every weekend.", "", (newest["body"] if newest["past"] else fold_past(newest["body"], today, int(newest["start"][:4]), newest["start"], newest["end"]) + PAST_JS),
              issues, newest, preview=newest["draft"], pumpkins=newest.get("scene_pumpkins", False), spooky=newest.get("scene_spooky", False)))
     about = open(os.path.join(ROOT, "about.html"), encoding="utf-8").read()
     os.makedirs(os.path.join(OUT, "about"))
@@ -341,11 +409,11 @@ def main():
     xmas = open(os.path.join(ROOT, "christmas.html"), encoding="utf-8").read()
     os.makedirs(os.path.join(OUT, "christmas"))
     open(os.path.join(OUT, "christmas", "index.html"), "w", encoding="utf-8").write(
-        page("Christmas Season in Brenham", "Every Christmas event in and around Brenham, TX, all in one place.", "../", xmas, issues, christmas=True))
+        page("Christmas Season in Brenham", "Every Christmas event in and around Brenham, TX, all in one place.", "../", fold_past(xmas, today) + PAST_JS, issues, christmas=True))
     tg = open(os.path.join(ROOT, "thanksgiving.html"), encoding="utf-8").read()
     os.makedirs(os.path.join(OUT, "thanksgiving"))
     open(os.path.join(OUT, "thanksgiving", "index.html"), "w", encoding="utf-8").write(
-        page("Thanksgiving in Brenham", "Thanksgiving meal pre-orders, things to do over Thanksgiving break, and ways to give back in and around Brenham, TX.", "../", tg, issues, pumpkins=True, thanks=True))
+        page("Thanksgiving in Brenham", "Thanksgiving meal pre-orders, things to do over Thanksgiving break, and ways to give back in and around Brenham, TX.", "../", fold_past(tg, today) + PAST_JS, issues, pumpkins=True, thanks=True))
     os.makedirs(os.path.join(OUT, "scorecard"))
     open(os.path.join(OUT, "scorecard", "index.html"), "w", encoding="utf-8").write(
         '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../eat-with-kids/"><link rel="canonical" href="../eat-with-kids/">')

@@ -294,3 +294,11 @@ body.slim .subpage { margin-top: 20px; }
 @media (min-width: 700px) { .nudge { left: auto; right: 24px; bottom: 24px; width: 340px; } }
 @media (prefers-reduced-motion: reduce) { .nudge { transition: none; } }
 .footsub { margin: 4px 0 20px; font: 700 16px/1.4 var(--display); }
+
+/* Already happened: past days collect here (build.py fold_past) */
+.pastblk { margin: 40px 0 10px; border-top: 1px dashed var(--line, #e5d5d8); padding-top: 14px; }
+.pastblk > summary { cursor: pointer; font: 700 15px/1.3 var(--body); color: var(--muted); list-style: none; }
+.pastblk > summary::-webkit-details-marker { display: none; }
+.pastblk > summary::after { content: " +"; }
+.pastblk[open] > summary::after { content: " –"; }
+.pastblk .pastin { opacity: .75; }
