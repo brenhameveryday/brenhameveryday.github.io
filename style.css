@@ -295,10 +295,10 @@ body.slim .subpage { margin-top: 20px; }
 @media (prefers-reduced-motion: reduce) { .nudge { transition: none; } }
 .footsub { margin: 4px 0 20px; font: 700 16px/1.4 var(--display); }
 
-/* Already happened: past days collect here (build.py fold_past) */
-.pastblk { margin: 40px 0 10px; border-top: 1px dashed var(--line, #e5d5d8); padding-top: 14px; }
-.pastblk > summary { cursor: pointer; font: 700 15px/1.3 var(--body); color: var(--muted); list-style: none; }
+/* Already happened: past days collect here (build.py fold_past). Kept tiny on purpose (Caroline 2026-12-02). */
+.pastblk { margin: 22px 0 4px; }
+.pastblk > summary { cursor: pointer; font: 500 12px/1.3 var(--body); color: var(--muted); list-style: none; display: inline-block; text-decoration: underline; text-underline-offset: 2px; opacity: .8; }
 .pastblk > summary::-webkit-details-marker { display: none; }
-.pastblk > summary::after { content: " +"; }
-.pastblk[open] > summary::after { content: " –"; }
-.pastblk .pastin { opacity: .75; }
+.pastblk .pastin { opacity: .7; }
+.pastblk .pastin h2.dayh { font-size: 18px; margin: 18px 0 8px; }
+.pastblk .pastin .daynote { font-size: 13px; }
