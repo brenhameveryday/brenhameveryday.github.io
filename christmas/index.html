@@ -566,11 +566,17 @@
   first.parentNode.insertBefore(bar, first);
   // group each section heading with what follows it, up to the next h2
   var groups = [], g = null;
-  Array.prototype.forEach.call(document.querySelector("main").children, function (el) {
-    if (el.tagName === "H2") { g = { head: [el], cards: [] }; groups.push(g); return; }
-    if (!g) return;
-    if (el.matches("article.card[data-f]")) g.cards.push(el); else if (!g.cards.length) g.head.push(el);
-  });
+  // day sections may sit inside .dayblk wrappers (and past ones inside the "Already happened" box), so walk into those
+  function walk(parent) {
+    Array.prototype.forEach.call(parent.children, function (el) {
+      if (el.classList.contains("dayblk") || el.classList.contains("pastin")) { walk(el); return; }
+      if (el.classList.contains("pastblk")) { var pi = el.querySelector(".pastin"); if (pi) walk(pi); return; }
+      if (el.tagName === "H2") { g = { head: [el], cards: [], past: !!el.closest(".pastblk") }; groups.push(g); return; }
+      if (!g) return;
+      if (el.matches("article.card[data-f]")) g.cards.push(el); else if (!g.cards.length) g.head.push(el);
+    });
+  }
+  walk(document.querySelector("main"));
   function apply(k) {
     row.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-k") === k ? "true" : "false"); });
     var shown = 0;
@@ -582,7 +588,7 @@
         c.hidden = !on; if (on) n++;
       });
       gr.head.forEach(function (h) { if (!h.classList.contains("filters")) h.hidden = n === 0; });
-      shown += n;
+      if (!gr.past) shown += n;
     });
     note.hidden = k === "all";
     note.textContent = k === "all" ? "" : shown + (shown === 1 ? " pick" : " picks") + " below. Tap All picks to see everything.";
