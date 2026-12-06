@@ -53,8 +53,8 @@ a.logo { text-decoration: none; }
 .topbar nav a { color: var(--on-denim); text-decoration: none; font-weight: 700; }
 header.mast { padding-block: 32px 8px; text-align: left; }
 .logo { display: inline-flex; align-items: baseline; gap: .22em; line-height: 1; flex-wrap: nowrap; }
-.logo .s { font: 400 clamp(34px, 11vw, 72px)/1 var(--script); color: var(--pink); }
-.logo .b { font: 400 clamp(26px, 8.5vw, 56px)/1 var(--head); color: var(--gold); letter-spacing: .04em; }
+.logo .s { font: 400 clamp(34px, 11vw, 72px)/1 var(--script); color: var(--on-denim); }
+.logo .b { font: 400 clamp(26px, 8.5vw, 56px)/1 var(--head); color: var(--mint); letter-spacing: .04em; }
 .mast .sub { font-size: 19px; margin: 18px 0 0; max-width: 34ch; }
 .issue { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 18px; font-size: 14px; align-items: center; }
 .chip-dark { background: var(--ink); color: #fff; font: 700 11px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; padding: 6px 8px; border-radius: 3px; }
