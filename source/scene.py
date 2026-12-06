@@ -4,7 +4,7 @@ def scene(pumpkins=False, spooky=False, christmas=False, thanks=False):
      '<path d="M0 330 C200 270 380 300 540 320 C720 340 880 280 1080 300 L1080 480 L0 480Z" fill="#8fbf8a"/>',
      # water tower
      '<g fill="#cfd8ea"><rect x="150" y="150" width="8" height="190"/><rect x="232" y="150" width="8" height="190"/><rect x="190" y="150" width="8" height="190"/><ellipse cx="195" cy="140" rx="70" ry="50"/><path d="M125 130 L195 70 L265 130Z"/></g>',
-     '<text x="195" y="150" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="24" fill="#4a68a3">BRENHAM</text>',
+     '<text x="195" y="150" text-anchor="middle" font-family="Bartender, Georgia, serif" font-weight="400" font-size="24" fill="#4a68a3">BRENHAM</text>',
      # courthouse
      '<rect x="400" y="170" width="300" height="170" fill="#e8d9c4"/><rect x="470" y="110" width="160" height="70" fill="#efe3d1"/><rect x="510" y="70" width="80" height="45" fill="#f4ecdf"/><rect x="545" y="40" width="10" height="32" fill="#f4ecdf"/>',
      '<g fill="#4a68a3"><rect x="420" y="200" width="22" height="40"/><rect x="460" y="200" width="22" height="40"/><rect x="500" y="200" width="22" height="40"/><rect x="578" y="200" width="22" height="40"/><rect x="618" y="200" width="22" height="40"/><rect x="658" y="200" width="22" height="40"/><rect x="420" y="265" width="22" height="40"/><rect x="460" y="265" width="22" height="40"/><rect x="618" y="265" width="22" height="40"/><rect x="658" y="265" width="22" height="40"/><rect x="525" y="260" width="50" height="80" rx="4"/><rect x="490" y="130" width="18" height="34"/><rect x="525" y="130" width="18" height="34"/><rect x="560" y="130" width="18" height="34"/><rect x="595" y="130" width="18" height="34"/></g>',

@@ -109,15 +109,19 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Brenham Every Day">
-<meta property="og:image" content="https://brenhameveryday.com/img/{og_img or ('share-thanksgiving.png?v=2' if thanks else 'share-christmas.png?v=1' if christmas else 'share.png')}">
+<meta property="og:image" content="https://brenhameveryday.com/img/{og_img or ('share-thanksgiving.png?v=2' if thanks else 'share-christmas.png?v=1' if christmas else 'share.png?v=2')}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{'The free Brenham Holiday Guide: every Christmas and New Year&rsquo;s plan on printable pages' if og_img and 'holiday-guide' in og_img else 'Brenham Every Day: the Brenham water tower, courthouse and Main Street'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Sacramento&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="{prefix}style.css?v=20261202b">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="preload" href="{prefix}fonts/TAYBartender.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{prefix}fonts/TAYTaxiDriver.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="{prefix}img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{prefix}img/apple-touch-icon.png">
+<link rel="stylesheet" href="{prefix}style.css?v=20261209a">
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
 </head>
 <body{' class="slim"' if slim else ''}>
@@ -151,7 +155,7 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
       <p class="over" id="over" hidden></p>
     </div>
     <header class="mast">
-      <a class="logo" href="{prefix}index.html" aria-label="Brenham Every Day home"><span class="s top">every</span><span class="b">BRENHAM</span><span class="s bot">day</span></a>{sleigh_svg() if christmas else ''}
+      <a class="logo" href="{prefix}index.html" aria-label="Brenham Every Day home"><span class="s">every</span><span class="b">BRENHAM</span><span class="s">day</span></a>{sleigh_svg() if christmas else ''}
       <p class="sub">The best of what's happening {'this Christmas season' if christmas else 'this weekend'} in and around Brenham</p>
       {issue_line}
     </header>
@@ -377,6 +381,8 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(OUT)
     shutil.copy(os.path.join(ROOT, "style.css"), OUT)
+    shutil.copytree(os.path.join(ROOT, "fonts"), os.path.join(OUT, "fonts"))  # woff2 webfonts only
+    shutil.copy(os.path.join(ROOT, "img", "favicon.ico"), OUT)
     if os.path.isdir(os.path.join(ROOT, "img")):
         shutil.copytree(os.path.join(ROOT, "img"), os.path.join(OUT, "img"),
                         ignore=None if SHOW_SPOTLIGHTS else shutil.ignore_patterns("spotlights"))
