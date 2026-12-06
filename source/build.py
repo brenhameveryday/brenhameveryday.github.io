@@ -122,7 +122,7 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
 <link rel="preload" href="{prefix}fonts/TAYTaxiDriver.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="{prefix}img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{prefix}img/apple-touch-icon.png">
-<link rel="stylesheet" href="{prefix}style.css?v=20261209e">
+<link rel="stylesheet" href="{prefix}style.css?v=20261209f">
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
 </head>
 <body{' class="slim"' if slim else ''}>
