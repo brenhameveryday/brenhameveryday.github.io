@@ -122,7 +122,7 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
 <link rel="preload" href="{prefix}fonts/TAYTaxiDriver.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="{prefix}img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{prefix}img/apple-touch-icon.png">
-<link rel="stylesheet" href="{prefix}style.css?v=20261209e">
+<link rel="stylesheet" href="{prefix}style.css?v=20261209g">
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
 </head>
 <body{' class="slim"' if slim else ''}>
@@ -177,7 +177,7 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
     <p>Covering Brenham and towns within about 30 miles, including Chappell Hill, Burton, Independence, Washington, Round Top, Bellville, Somerville, Hempstead and Navasota. Follow along on <a href="https://www.instagram.com/brenhameveryday/" target="_blank" rel="noopener">Instagram</a> and <a href="{FB_URL}" target="_blank" rel="noopener">Facebook</a>.</p>
     <p>Hosting something? <a href="{prefix}contact/index.html?topic=event">Send us your event</a>.</p>
     <p class="love">I love Brenham, yes I do. I love Brenham, how &rsquo;bout you?</p>
-    {'<p class="wild"><img src="' + prefix + 'img/bouquet.png" alt="" width="36" height="43">Made in wildflower country</p>' if SHOW_WILD else ''}
+    {'<p class="wild"><img src="' + prefix + 'img/bouquet.png" alt="" width="72" height="86">Made in wildflower country</p>' if SHOW_WILD else ''}
     <p class="copy">&copy; 2026 Brenham Every Day. All rights reserved.</p>
   </footer>
 </main>
@@ -544,7 +544,7 @@ def scrub_all():
             if f.endswith(".html"):
                 fp = os.path.join(root, f)
                 h = open(fp, encoding="utf-8").read()
-                h2 = script_r_fix(scrub_prices(h))
+                h2 = scrub_prices(h)  # r auto-swap removed: Caroline keeps Taxi Driver r as is (2026-12-06)
                 if h2 != h:
                     open(fp, "w", encoding="utf-8").write(h2)
 
