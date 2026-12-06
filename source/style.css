@@ -70,7 +70,7 @@ button, .btn { font: 700 15px/1 var(--body); border: 0; border-radius: 8px; padd
 
 
 h2 { font: 400 28px/1.15 var(--head); letter-spacing: .02em; color: var(--denim-ink); margin: 56px 0 6px; text-wrap: balance; scroll-margin-top: 16px; }
-h2 .s { font: italic 400 .8em/1 var(--body); color: var(--denim-ink); letter-spacing: 0; text-transform: none; }  /* Caroline 2026-12-06: italic for all heading script words; Taxi Driver only in the logo */
+h2 .s { font: 400 1.35em/0.6 var(--script); color: var(--denim-ink); letter-spacing: 0; text-transform: none; }
 .deck { color: var(--muted); font-style: italic; margin: 0 0 20px; }
 h3.day { font: 800 19px/1.2 var(--display); margin: 24px 0 2px; }
 .dayline { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
