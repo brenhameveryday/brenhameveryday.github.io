@@ -1,6 +1,6 @@
 /* Brand refresh 2026-12-06: Taxi Driver (script) + Bartender (caps) are Caroline's licensed webfonts (woff2 only). */
-@font-face { font-family: "Taxi Driver"; src: url(fonts/TAYTaxiDriver.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Bartender"; src: url(fonts/TAYBartender.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Taxi Driver"; src: url(fonts/TAYTaxiDriver.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Bartender"; src: url(fonts/TAYBartender.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 /* Layout: one narrow newsletter column in Nathan's section order, dressed in Brenham Every Day's denim, pink and mint */
 :root {
   --bg: #fcf5f6;
@@ -16,7 +16,7 @@
   --mint-ink: #0d4a35;
   --on-denim: #ffffff;
   color-scheme: light;
-  --display: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --display: "Bartender", Georgia, serif;
   --head: "Bartender", Georgia, serif;
   --gold: #F2D07E;
   --script: "Taxi Driver", "Snell Roundhand", cursive;
