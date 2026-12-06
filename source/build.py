@@ -69,6 +69,7 @@ TG_TOP = '''<div class="signup tgsign">
   </div>'''
 SHOW_SPOTLIGHTS = True
 TODAY = datetime.date.today().isoformat()
+SHOW_WILD = "--wild" in sys.argv  # footer "Made in wildflower country": waiting on Caroline's go-live word
 TDAY_END = "2026-11-30"  # Thanksgiving nav button retires after this day
 
 
@@ -121,7 +122,7 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
 <link rel="preload" href="{prefix}fonts/TAYTaxiDriver.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="{prefix}img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{prefix}img/apple-touch-icon.png">
-<link rel="stylesheet" href="{prefix}style.css?v=20261209d">
+<link rel="stylesheet" href="{prefix}style.css?v=20261209e">
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
 </head>
 <body{' class="slim"' if slim else ''}>
@@ -175,8 +176,8 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
     <p>We check every pick against the venue or event page before it goes out, but plans change, especially with Texas weather. Double-check before you load up the truck.</p>
     <p>Covering Brenham and towns within about 30 miles, including Chappell Hill, Burton, Independence, Washington, Round Top, Bellville, Somerville, Hempstead and Navasota. Follow along on <a href="https://www.instagram.com/brenhameveryday/" target="_blank" rel="noopener">Instagram</a> and <a href="{FB_URL}" target="_blank" rel="noopener">Facebook</a>.</p>
     <p>Hosting something? <a href="{prefix}contact/index.html?topic=event">Send us your event</a>.</p>
-    <p class="love">I love Brenham, yes I do. I love Brenham, how 'bout you?</p>
-    <p class="wild"><img src="{prefix}img/bouquet.png" alt="" width="30" height="36">Made in wildflower country</p>
+    <p class="love">I love Brenham, yes I do. I love Brenham, how &rsquo;bout you?</p>
+    {'<p class="wild"><img src="' + prefix + 'img/bouquet.png" alt="" width="36" height="43">Made in wildflower country</p>' if SHOW_WILD else ''}
     <p class="copy">&copy; 2026 Brenham Every Day. All rights reserved.</p>
   </footer>
 </main>
@@ -526,6 +527,11 @@ def build_spotlights(issues):
 # Caroline 2026-12-02: never show "Price not listed/posted" on the site. When a price
 # is unknown, leave it off. This pass scrubs every built page so it can't come back.
 _NP = r"[Pp]rices? (?:not|un)\s?(?:listed|posted)(?: yet)?"
+# Taxi Driver's lowercase r reads like a c ("Bcenham"), and the font has no alternate r.
+# Script words that contain an r get a readable italic instead (Editor 2026-12-06).
+def script_r_fix(h):
+    return re.sub(r'<span class="s">([^<]*[rR][^<]*)</span>', r'<span class="s s-r">\1</span>', h)
+
 def scrub_prices(h):
     h = re.sub(r"\s*·\s*" + _NP + r"(?=</small>)", "", h)
     h = re.sub(r"<(b|span)>" + _NP + r"</\1>", "", h)
@@ -538,7 +544,7 @@ def scrub_all():
             if f.endswith(".html"):
                 fp = os.path.join(root, f)
                 h = open(fp, encoding="utf-8").read()
-                h2 = scrub_prices(h)
+                h2 = script_r_fix(scrub_prices(h))
                 if h2 != h:
                     open(fp, "w", encoding="utf-8").write(h2)
 
