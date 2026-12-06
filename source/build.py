@@ -57,7 +57,7 @@ def footer_signup(form=True):
     href = "https://brenhameveryday.beehiiv.com/subscribe?utm_source=footer"
     small = ("Plus the free Brenham Holiday Guide, sent right away." if gift
              else "Like a friend who knows what&rsquo;s going on&hellip; for the most part.")
-    return ('<div class="signup"><h3>Get it in your inbox every Tuesday night</h3>'
+    return ('<div class="signup"><h3>Get it in your inbox every Wednesday morning</h3>'
             + (bhform(href) if form else '<a class="btn" href="' + href + '" target="_blank" rel="noopener">Sign me up</a>')
             + '<small>' + small + '</small></div>')
 
@@ -65,7 +65,7 @@ def footer_signup(form=True):
 TG_TOP = '''<div class="signup tgsign">
     <h3>Get the free Brenham Holiday Guide</h3>
     ''' + bhform("https://brenhameveryday.beehiiv.com/subscribe?utm_source=holiday-guide", "Send me the holiday guide") + '''
-    <small>Every Thanksgiving order deadline, Christmas book-it-now date, plus Christmas break and New Year&rsquo;s, on three printable pages. Free for subscribers, it lands in your inbox right away.</small>
+    <small>Every Christmas book-it-now date, December day by day, plus Christmas break and New Year&rsquo;s, on three printable pages. Free for subscribers, it lands in your inbox right away.</small>
   </div>'''
 SHOW_SPOTLIGHTS = True
 TODAY = datetime.date.today().isoformat()
@@ -112,7 +112,7 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
 <meta property="og:image" content="https://brenhameveryday.com/img/{og_img or ('share-thanksgiving.png?v=2' if thanks else 'share-christmas.png?v=1' if christmas else 'share.png')}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{'The free Brenham Holiday Guide: every Thanksgiving and Christmas deadline on printable pages' if og_img and 'holiday-guide' in og_img else 'Brenham Every Day: the Brenham water tower, courthouse and Main Street'}">
+<meta property="og:image:alt" content="{'The free Brenham Holiday Guide: every Christmas and New Year&rsquo;s plan on printable pages' if og_img and 'holiday-guide' in og_img else 'Brenham Every Day: the Brenham water tower, courthouse and Main Street'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,7 +144,7 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
             <a href="{prefix}about/index.html">About</a>
             <a href="{prefix}contact/index.html">Contact</a>
             <div class="menusocial"><a href="https://www.instagram.com/brenhameveryday/" target="_blank" rel="noopener" aria-label="Instagram">{IG_ICON}</a><a href="{FB_URL}" target="_blank" rel="noopener" aria-label="Facebook">{FB_ICON}</a></div>
-            <a class="btn menusub" href="https://brenhameveryday.beehiiv.com/subscribe" target="_blank" rel="noopener">Get it every Tuesday night</a>
+            <a class="btn menusub" href="https://brenhameveryday.beehiiv.com/subscribe" target="_blank" rel="noopener">Get it every Wednesday morning</a>
           </div>
         </details>
       </nav>
@@ -432,7 +432,6 @@ def main():
 
 GUIDES = [
     ("christmas/index.html", "xmas", "Christmas in Brenham", "Every Christmas event around Brenham in one place: Santa, lights, parades, nativities and more."),
-    ("thanksgiving/index.html", "fall", "Thanksgiving in Brenham", "Pie and meal pre-orders, things to do over Thanksgiving break, and ways to give back."),
     ("spotlights/index.html", "spot", "Local spotlights", "Small farms, makers and businesses around Brenham worth knowing."),
 ]
 
@@ -444,17 +443,17 @@ def build_subscribe(issues):
     """/subscribe: one-box signup page for bio links, DMs and Story stickers. Gift line runs through New Year's."""
     gift = TODAY <= "2027-01-01"
     head = ('<p class="kicker">Free for subscribers</p><h2>Get the Brenham Holiday Guide</h2>'
-            '<p class="lede">Every Thanksgiving order deadline, Christmas book-it-now date, plus Christmas break and New Year&rsquo;s, on three printable pages. Sign up and it lands in your inbox right away.</p>'
+            '<p class="lede">Every Christmas book-it-now date, December day by day, plus Christmas break and New Year&rsquo;s, on three printable pages. Sign up and it lands in your inbox right away.</p>'
             if gift else
-            '<h2>Get the weekend guide <span class="s">every Tuesday night</span></h2>')
+            '<h2>Get the weekend guide <span class="s">every Wednesday morning</span></h2>')
     body = ('<section class="subpage">' + head +
             bhform(SUB_URL) +
-            '<p class="subnote"><b>Every Tuesday night:</b> the best family things to do in and around Brenham, plus a few just for the grown-ups. One email a week.</p>'
+            '<p class="subnote"><b>Every Wednesday morning:</b> the best family things to do in and around Brenham, plus a few just for the grown-ups. One email a week.</p>'
             '<p class="subnote small">Like a friend who knows what&rsquo;s going on&hellip; for the most part.</p>'
             '<p class="subnote small"><a href="../index.html">See this weekend&rsquo;s guide</a></p></section>')
     os.makedirs(os.path.join(OUT, "subscribe"))
     open(os.path.join(OUT, "subscribe", "index.html"), "w", encoding="utf-8").write(
-        page("Free Brenham Holiday Guide" if gift else "Sign up for Brenham Every Day", "Every Thanksgiving order deadline and Christmas book-it-now date on three printable pages. Free for subscribers." if gift else "The best family things to do in and around Brenham, every Tuesday night.", "../", body, issues, og_img=("share-holiday-guide.jpg?v=1" if gift else None), slim=True))
+        page("Free Brenham Holiday Guide" if gift else "Sign up for Brenham Every Day", "Every Christmas book-it-now date, December day by day, Christmas break and New Year's on three printable pages. Free for subscribers." if gift else "The best family things to do in and around Brenham, every Wednesday morning.", "../", body, issues, og_img=("share-holiday-guide.jpg?v=2" if gift else None), slim=True))
 
 
 def build_guides(issues):
