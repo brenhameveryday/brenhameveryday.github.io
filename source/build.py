@@ -69,7 +69,7 @@ TG_TOP = '''<div class="signup tgsign">
   </div>'''
 SHOW_SPOTLIGHTS = True
 TODAY = datetime.date.today().isoformat()
-SHOW_WILD = "--wild" in sys.argv  # footer "Made in wildflower country": waiting on Caroline's go-live word
+SHOW_WILD = True  # footer "Made in wildflower country" (live 2026-12-06, "bluebonnet bouquet")
 TDAY_END = "2026-11-30"  # Thanksgiving nav button retires after this day
 
 
