@@ -73,7 +73,7 @@ SHOW_WILD = True  # footer "Made in wildflower country" (live 2026-12-06, "blueb
 TDAY_END = "2026-11-30"  # Thanksgiving nav button retires after this day
 
 
-def page(title, description, prefix, body, issues, current=None, preview=False, pumpkins=False, spooky=False, christmas=False, thanks=False, guides=False, og_img=None, slim=False):
+def page(title, description, prefix, body, issues, current=None, preview=False, pumpkins=False, spooky=False, christmas=False, thanks=False, guides=False, og_img=None, slim=False, weekly=False):
     """prefix is the relative path back to the site root ("" or "../")."""
     opts = []
     newest_pub = issues_published(issues)[-1]
@@ -136,6 +136,7 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
         {specials}
         {'' if TODAY > TDAY_END else f'<a class="special tday" href="{prefix}thanksgiving/index.html"' + (' aria-current="page"' if thanks else '') + '>Thanksgiving</a>'}
         <a class="special xmas" href="{prefix}christmas/index.html"{' aria-current="page"' if christmas else ''}>Christmas</a>
+        <a class="special wk" href="{prefix}every-week/index.html"{' aria-current="page"' if weekly else ''}>Every week</a>
         <details class="menu"><summary>Menu</summary>
           <div class="menudrop">
             <a href="{prefix}index.html">This weekend</a>
@@ -157,7 +158,7 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
     </div>
     <header class="mast">
       <a class="logo" href="{prefix}index.html" aria-label="Brenham Every Day home"><span class="s">every</span><span class="b">BRENHAM</span><span class="s">day</span></a>{sleigh_svg() if christmas else ''}
-      <p class="sub">The best of what's happening {'this Christmas season' if christmas else 'this weekend'} in and around Brenham</p>
+      <p class="sub">The best of what's happening {'this Christmas season' if christmas else ('every week' if weekly else 'this weekend')} in and around Brenham</p>
       {issue_line}
     </header>
   </div>
@@ -412,7 +413,7 @@ def main():
     ew = open(os.path.join(ROOT, "every-week.html"), encoding="utf-8").read()
     os.makedirs(os.path.join(OUT, "every-week"))
     open(os.path.join(OUT, "every-week", "index.html"), "w", encoding="utf-8").write(
-        page("Every Week in Brenham", "The regulars: storytimes, game nights and live music that happen every week in Brenham, TX.", "../", ew, issues))
+        page("Every Week in Brenham", "The regulars: storytimes, game nights and live music that happen every week in Brenham, TX.", "../", ew, issues, weekly=True))
     contact = open(os.path.join(ROOT, "contact.html"), encoding="utf-8").read()
     os.makedirs(os.path.join(OUT, "contact"))
     open(os.path.join(OUT, "contact", "index.html"), "w", encoding="utf-8").write(
