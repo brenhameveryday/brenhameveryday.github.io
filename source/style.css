@@ -311,3 +311,8 @@ body.slim .subpage { margin-top: 20px; }
 
 /* script words containing r (Taxi Driver r reads as c): readable italic */
 h2 .s.s-r { font: italic 400 .8em/1 var(--body); }
+
+/* homepage: newest local spotlight teaser */
+.spot-teaser { margin: 40px 0 10px; }
+.spot-teaser h2 { margin-bottom: 12px; }
+.spot-teaser .more-spots { margin: 10px 0 0; font-size: 15px; }

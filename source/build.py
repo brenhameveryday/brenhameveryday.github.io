@@ -122,7 +122,7 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
 <link rel="preload" href="{prefix}fonts/TAYTaxiDriver.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="{prefix}img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{prefix}img/apple-touch-icon.png">
-<link rel="stylesheet" href="{prefix}style.css?v=20261209g">
+<link rel="stylesheet" href="{prefix}style.css?v=20261210a">
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
 </head>
 <body{' class="slim"' if slim else ''}>
@@ -400,7 +400,7 @@ def main():
             page(title, desc, "../", (i["body"] if i["past"] else fold_past(i["body"], today, int(i["start"][:4]), i["start"], i["end"])) + ("" if i["past"] else PAST_JS), issues, i, preview=i["draft"], pumpkins=i.get("scene_pumpkins", False), spooky=i.get("scene_spooky", False)))
     newest = issues_published(issues)[-1]
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(
-        page("Brenham Every Day", "Something to do in Brenham, TX and nearby towns, every weekend.", "", (newest["body"] if newest["past"] else fold_past(newest["body"], today, int(newest["start"][:4]), newest["start"], newest["end"]) + PAST_JS),
+        page("Brenham Every Day", "Something to do in Brenham, TX and nearby towns, every weekend.", "", (newest["body"] if newest["past"] else fold_past(newest["body"], today, int(newest["start"][:4]), newest["start"], newest["end"]) + PAST_JS) + spot_teaser(""),
              issues, newest, preview=newest["draft"], pumpkins=newest.get("scene_pumpkins", False), spooky=newest.get("scene_spooky", False)))
     about = open(os.path.join(ROOT, "about.html"), encoding="utf-8").read()
     os.makedirs(os.path.join(OUT, "about"))
@@ -495,6 +495,23 @@ def spot_share(sp):
     return f"spotlights/{folder}/share.jpg?v=1"
 
 
+def spot_teaser(prefix=""):
+    """Small 'Local spotlight' card for the newest spotlight (homepage bottom)."""
+    src = os.path.join(ROOT, "spotlights")
+    spots = []
+    for f in os.listdir(src):
+        if f.endswith(".html"):
+            raw = open(os.path.join(src, f), encoding="utf-8").read()
+            spots.append(json.loads(raw[raw.index("<!--spot") + 8:raw.index("-->")]))
+    if not spots:
+        return ""
+    sp = max(spots, key=lambda x: datetime.datetime.strptime(x["date"], "%b %d, %Y"))
+    return (f'<section class="spot-teaser"><h2>Local <span class="s">spotlight</span></h2>'
+            f'<a class="spot-card" href="{prefix}spotlights/{sp["slug"]}/index.html"><img src="{prefix}img/spotlights/{sp["slug"].split("-")[0]}/{sp["thumb"]}" alt="" loading="lazy">'
+            f'<div><p class="kicker">{sp["town"]} · {sp["date"]}</p><h4>{sp["name"]}</h4><p>{sp["blurb"]}</p></div></a>'
+            f'<p class="more-spots"><a href="{prefix}spotlights/index.html">See all our local spotlights</a></p></section>')
+
+
 def build_spotlights(issues):
     """Local Spotlights: one page per spotlights/*.html (first line <!--spot {...} -->), plus a list page."""
     src = os.path.join(ROOT, "spotlights")
@@ -506,6 +523,7 @@ def build_spotlights(issues):
         meta = json.loads(raw[raw.index("<!--spot") + 8:raw.index("-->")])
         meta["body"] = raw[raw.index("-->") + 3:]
         spots.append(meta)
+    spots.sort(key=lambda sp: datetime.datetime.strptime(sp["date"], "%b %d, %Y"))  # newest shows first
     os.makedirs(os.path.join(OUT, "spotlights"))
     for sp in spots:
         d = os.path.join(OUT, "spotlights", sp["slug"])
