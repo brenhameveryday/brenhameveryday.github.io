@@ -179,7 +179,7 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
     <p>Hosting something? <a href="{prefix}contact/index.html?topic=event">Send us your event</a>.</p>
     <p class="love">I love Brenham, yes I do. I love Brenham, how &rsquo;bout you?</p>
     {'<p class="wild"><img src="' + prefix + 'img/bouquet.png" alt="" width="72" height="86">Made in wildflower country</p>' if SHOW_WILD else ''}
-    <p class="copy">&copy; 2026 Brenham Every Day. All rights reserved.</p>
+    <p class="copy">&copy; 2026 Brenham Every Day. All rights reserved. <a href="{prefix}privacy/index.html">Privacy</a></p>
   </footer>
 </main>
 <script>
@@ -414,6 +414,10 @@ def main():
     os.makedirs(os.path.join(OUT, "every-week"))
     open(os.path.join(OUT, "every-week", "index.html"), "w", encoding="utf-8").write(
         page("Every Week in Brenham", "The regulars: storytimes, game nights and live music that happen every week in Brenham, TX.", "../", ew, issues, weekly=True))
+    privacy = open(os.path.join(ROOT, "privacy.html"), encoding="utf-8").read()
+    os.makedirs(os.path.join(OUT, "privacy"))
+    open(os.path.join(OUT, "privacy", "index.html"), "w", encoding="utf-8").write(
+        page("Privacy Policy", "How Brenham Every Day handles your email and information.", "../", privacy, issues))
     contact = open(os.path.join(ROOT, "contact.html"), encoding="utf-8").read()
     os.makedirs(os.path.join(OUT, "contact"))
     open(os.path.join(OUT, "contact", "index.html"), "w", encoding="utf-8").write(
