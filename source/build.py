@@ -93,7 +93,7 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
     data = json.dumps([{"slug": i["slug"], "start": i["start"], "end": i["end"], "label": i["label"], "draft": bool(i.get("draft"))} for i in issues])
     cur = current["slug"] if current else ""
     if current:
-        status = f'<span class="status" id="status">This weekend</span><strong>{html.escape(current["range"])}</strong>'
+        status = f'<span class="status" id="status">This week</span><strong>{html.escape(current["range"])}</strong>'
         issue_line = f'<div class="issue"><span class="chip-dark">{html.escape(current["title"])}</span><span>Sent {html.escape(current["sent"])}</span><span>·</span><span>{current["picks"]} picks</span></div>'
     else:
         status = f'<strong>{html.escape(title)}</strong>'
@@ -140,7 +140,7 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
         <a class="special wk" href="{prefix}every-week/index.html"{' aria-current="page"' if weekly else ''}>Every week</a>
         <details class="menu"><summary>Menu</summary>
           <div class="menudrop">
-            <a href="{prefix}index.html">This weekend</a>
+            <a href="{prefix}index.html">This week</a>
             <details class="wkmenu"><summary>Past weekends</summary><div class="wkdrop">{''.join(opts)}</div></details>
             <a href="{prefix}every-week/index.html">Every week in Brenham</a>
             <a href="{prefix}christmas/index.html">Christmas in Brenham</a>
