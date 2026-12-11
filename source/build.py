@@ -122,7 +122,7 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
 <link rel="preload" href="{prefix}fonts/TAYTaxiDriver.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="{prefix}img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{prefix}img/apple-touch-icon.png">
-<link rel="stylesheet" href="{prefix}style.css?v=20261210a">
+<link rel="stylesheet" href="{prefix}style.css?v=20261211a">
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
 </head>
 <body{' class="slim"' if slim else ''}>
@@ -135,6 +135,7 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
       <nav>
         {specials}
         {'' if TODAY > TDAY_END else f'<a class="special tday" href="{prefix}thanksgiving/index.html"' + (' aria-current="page"' if thanks else '') + '>Thanksgiving</a>'}
+        <a class="special tw" href="{prefix}index.html"{' aria-current="page"' if (current is not None and current is issues_published(issues)[-1]) else ''}>This week</a>
         <a class="special xmas" href="{prefix}christmas/index.html"{' aria-current="page"' if christmas else ''}>Christmas</a>
         <a class="special wk" href="{prefix}every-week/index.html"{' aria-current="page"' if weekly else ''}>Every week</a>
         <details class="menu"><summary>Menu</summary>
