@@ -180,7 +180,7 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
     <p>Hosting something? <a href="{prefix}contact/index.html?topic=event">Send us your event</a>.</p>
     <p class="love">I love Brenham, yes I do. I love Brenham, how &rsquo;bout you?</p>
     {'<p class="wild"><img src="' + prefix + 'img/bouquet.png" alt="" width="72" height="86">Made in wildflower country</p>' if SHOW_WILD else ''}
-    <p class="copy">&copy; 2026 Brenham Every Day. All rights reserved. <a href="{prefix}privacy/index.html">Privacy</a></p>
+    <p class="copy">&copy; 2026 Brenham Every Day. All rights reserved. <a href="{prefix}about/index.html#how-we-pick">How we pick</a> &middot; <a href="{prefix}privacy/index.html">Privacy</a></p>
   </footer>
 </main>
 <script>
