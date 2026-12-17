@@ -86,6 +86,7 @@
           <option value="Something else">Something else</option>
         </select>
       </label>
+      <p class="evnote" id="spnote" hidden>Spotlights are always our own pick and never for sale, so we can't promise one. But we read every suggestion!</p>
       <div class="evonly" id="evonly" hidden>
         <p class="evnote">Festivals, fundraisers, story times, live music, the little church carnival nobody knows about yet. If it's within about 30 miles of Brenham, send it our way! A week or more ahead is perfect.</p>
         <label>Event name<input name="Event" data-ev required></label>
@@ -106,6 +107,7 @@
       function sync() {
         var isEv = t.value === "Send an event";
         ev.hidden = !isEv;
+        document.getElementById("spnote").hidden = t.value !== "Suggest a local business";
         ev.querySelectorAll("[data-ev]").forEach(function (i) { i.required = isEv; i.disabled = !isEv; });
         lbl.textContent = isEv ? "Tell us about it" : "Your message";
         msg.placeholder = isEv ? "Who's hosting, what it costs, anything for the kids, a link or your IG handle" : (t.value === "Suggest a local business" ? "Who they are, where they are, and why we should know them (a link or IG handle helps)" : "");
