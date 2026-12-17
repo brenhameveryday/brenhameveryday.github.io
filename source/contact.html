@@ -10,6 +10,7 @@
         <select name="Topic" id="evtopic" required>
           <option value="">Pick one</option>
           <option value="Send an event">Send an event</option>
+          <option value="Suggest a local business">Suggest a local business to spotlight</option>
           <option value="Work with us">Work with us (sponsors, businesses)</option>
           <option value="Feedback or a tip">Feedback or a tip</option>
           <option value="Something else">Something else</option>
@@ -37,11 +38,12 @@
         ev.hidden = !isEv;
         ev.querySelectorAll("[data-ev]").forEach(function (i) { i.required = isEv; i.disabled = !isEv; });
         lbl.textContent = isEv ? "Tell us about it" : "Your message";
-        msg.placeholder = isEv ? "Who's hosting, what it costs, anything for the kids, a link or your IG handle" : "";
+        msg.placeholder = isEv ? "Who's hosting, what it costs, anything for the kids, a link or your IG handle" : (t.value === "Suggest a local business" ? "Who they are, where they are, and why we should know them (a link or IG handle helps)" : "");
         subj.value = "Brenham Every Day: " + (t.value || "new message");
       }
       t.addEventListener("change", sync);
       if (/[?&]topic=event/.test(location.search)) t.value = "Send an event";
+      if (/[?&]topic=spotlight/.test(location.search)) t.value = "Suggest a local business";
       sync();
       f.addEventListener("submit", function (e) {
         e.preventDefault();

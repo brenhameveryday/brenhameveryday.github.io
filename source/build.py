@@ -543,8 +543,7 @@ def build_spotlights(issues):
             '<p>Every Thursday we shine a light on a small business, farm or maker around Brenham that we think you should know about. These are never ads, just places we love.</p>'
             f'<div class="spot-list">{cards}</div>'
             '<h3>Know a local business we should spotlight?</h3>'
-            '<p>Send us a message on <a href="https://ig.me/m/brenhameveryday" target="_blank" rel="noopener">Instagram</a> or '
-            '<a href="https://www.facebook.com/share/19rUeAqB4Z/" target="_blank" rel="noopener">Facebook</a>.</p></section>')
+            '<p><a href="../contact/index.html?topic=spotlight">Send us a message</a> and tell us about them.</p></section>')
     open(os.path.join(OUT, "spotlights", "index.html"), "w", encoding="utf-8").write(
         page("Local Spotlights", "Small businesses, farms and makers around Brenham worth knowing.", "../", body, issues))
 
