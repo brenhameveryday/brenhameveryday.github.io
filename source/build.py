@@ -571,6 +571,36 @@ def scrub_all():
                 if h2 != h:
                     open(fp, "w", encoding="utf-8").write(h2)
 
+def seo_files(base=None):
+    """canonical link on every real page + sitemap.xml + robots.txt (skips redirects and noindex pages).
+    Also run on the deployed repo root (python3 source/build.py --seo .) so pages added outside this
+    generator (break + NYE pages) are included."""
+    base = base or OUT
+    urls = []
+    for root, dirs, files in os.walk(base):
+        dirs[:] = [d for d in dirs if d not in ("source", "fonts", "img", ".git", "public")]
+        if "index.html" not in files:
+            continue
+        fp = os.path.join(root, "index.html")
+        h = open(fp, encoding="utf-8").read()
+        if 'http-equiv="refresh"' in h or 'name="robots"' in h or "<title>" not in h:
+            continue
+        rel = os.path.relpath(root, base).replace(os.sep, "/")
+        url = f"https://{DOMAIN}/" + ("" if rel == "." else rel + "/")
+        if 'rel="canonical"' not in h:
+            h = h.replace("</title>", f'</title>\n<link rel="canonical" href="{url}">', 1)
+            open(fp, "w", encoding="utf-8").write(h)
+        urls.append(url)
+    urls.sort(key=lambda u: (u.count("/"), u))
+    sm = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+          + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    open(os.path.join(base, "sitemap.xml"), "w", encoding="utf-8").write(sm)
+    open(os.path.join(base, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nSitemap: https://{DOMAIN}/sitemap.xml\n")
+
 if __name__ == "__main__":
-    main()
-    scrub_all()
+    if "--seo" in sys.argv:  # post-deploy pass over the repo root
+        seo_files(os.path.abspath(sys.argv[sys.argv.index("--seo") + 1]))
+    else:
+        main()
+        scrub_all()
+        seo_files()
