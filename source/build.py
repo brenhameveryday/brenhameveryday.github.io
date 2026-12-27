@@ -136,14 +136,14 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
         {specials}
         {'' if TODAY > TDAY_END else f'<a class="special tday" href="{prefix}thanksgiving/index.html"' + (' aria-current="page"' if thanks else '') + '>Thanksgiving</a>'}
         <a class="special tw" href="{prefix}index.html"{' aria-current="page"' if (current is not None and current is issues_published(issues)[-1]) else ''}>This week</a>
-        <a class="special xmas" href="{prefix}christmas/index.html"{' aria-current="page"' if christmas else ''}>Christmas</a>
+        <a class="special xmas" href="{prefix}christmas-break/index.html">Christmas break</a><a class="special xmas" href="{prefix}new-years-eve/index.html">New Year&rsquo;s Eve</a>
         <a class="special wk" href="{prefix}every-week/index.html"{' aria-current="page"' if weekly else ''}>Every week</a>
         <details class="menu"><summary>Menu</summary>
           <div class="menudrop">
             <a href="{prefix}index.html">This week</a>
             <details class="wkmenu"><summary>Past weekends</summary><div class="wkdrop">{''.join(opts)}</div></details>
             <a href="{prefix}every-week/index.html">Every week in Brenham</a>
-            <a href="{prefix}christmas/index.html">Christmas in Brenham</a>
+            <a href="{prefix}christmas-break/index.html">Christmas break</a><a href="{prefix}new-years-eve/index.html">New Year&rsquo;s Eve</a><a href="{prefix}christmas/index.html">Christmas in Brenham</a>
             {'' if TODAY > TDAY_END else f'<a class="tday-link" href="{prefix}thanksgiving/index.html">Thanksgiving in Brenham</a>'}
             <a href="{prefix}guides/index.html"{' aria-current="page"' if guides else ''}>Guides</a>
             <a href="{prefix}spotlights/index.html">Local spotlights</a>
