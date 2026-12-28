@@ -393,7 +393,7 @@ def main():
     open(os.path.join(OUT, "CNAME"), "w").write(DOMAIN + "\n")
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
     for i in issues:
-        title = f"Brenham Every Day: {i['label']}"
+        title = f"Things to Do in Brenham, TX: {i['label']} | Brenham Every Day"
         desc = f"The best of what's happening in and around Brenham, TX, {i['range']}."
         d = os.path.join(OUT, i["slug"])
         os.makedirs(d)
@@ -401,7 +401,7 @@ def main():
             page(title, desc, "../", (i["body"] if i["past"] else fold_past(i["body"], today, int(i["start"][:4]), i["start"], i["end"])) + ("" if i["past"] else PAST_JS), issues, i, preview=i["draft"], pumpkins=i.get("scene_pumpkins", False), spooky=i.get("scene_spooky", False)))
     newest = issues_published(issues)[-1]
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(
-        page("Brenham Every Day", "Something to do in Brenham, TX and nearby towns, every weekend.", "", (newest["body"] if newest["past"] else fold_past(newest["body"], today, int(newest["start"][:4]), newest["start"], newest["end"]) + PAST_JS) + spot_teaser(""),
+        page("Things to Do in Brenham, TX This Weekend | Brenham Every Day", "Family-friendly things to do in Brenham, TX and nearby towns this weekend: events, kids' activities, free fun and more. A fresh list every Wednesday.", "", (newest["body"] if newest["past"] else fold_past(newest["body"], today, int(newest["start"][:4]), newest["start"], newest["end"]) + PAST_JS) + spot_teaser(""),
              issues, newest, preview=newest["draft"], pumpkins=newest.get("scene_pumpkins", False), spooky=newest.get("scene_spooky", False)))
     about = open(os.path.join(ROOT, "about.html"), encoding="utf-8").read()
     os.makedirs(os.path.join(OUT, "about"))
@@ -410,11 +410,11 @@ def main():
     eat = open(os.path.join(ROOT, "eat-with-kids.html"), encoding="utf-8").read()
     os.makedirs(os.path.join(OUT, "eat-with-kids"))
     open(os.path.join(OUT, "eat-with-kids", "index.html"), "w", encoding="utf-8").write(
-        page("Where to Eat with Kids", "The most family-friendly spots around Brenham, checked by real parents.", "../", eat, issues))
+        page("Where to Eat with Kids in Brenham, TX | Brenham Every Day", "The most family-friendly places to eat around Brenham, TX, checked by real parents.", "../", eat, issues))
     ew = open(os.path.join(ROOT, "every-week.html"), encoding="utf-8").read()
     os.makedirs(os.path.join(OUT, "every-week"))
     open(os.path.join(OUT, "every-week", "index.html"), "w", encoding="utf-8").write(
-        page("Every Week in Brenham", "The regulars: storytimes, game nights and live music that happen every week in Brenham, TX.", "../", ew, issues, weekly=True))
+        page("Weekly Things to Do in Brenham, TX | Brenham Every Day", "The regulars: storytimes, game nights and live music that happen every week in Brenham, TX.", "../", ew, issues, weekly=True))
     privacy = open(os.path.join(ROOT, "privacy.html"), encoding="utf-8").read()
     os.makedirs(os.path.join(OUT, "privacy"))
     open(os.path.join(OUT, "privacy", "index.html"), "w", encoding="utf-8").write(
@@ -429,7 +429,7 @@ def main():
     xmas = open(os.path.join(ROOT, "christmas.html"), encoding="utf-8").read()
     os.makedirs(os.path.join(OUT, "christmas"))
     open(os.path.join(OUT, "christmas", "index.html"), "w", encoding="utf-8").write(
-        page("Christmas Season in Brenham", "Every Christmas event in and around Brenham, TX, all in one place.", "../", fold_past(xmas, today) + PAST_JS, issues, christmas=True))
+        page("Christmas Events in Brenham, TX | Brenham Every Day", "Every Christmas event in and around Brenham, TX, all in one place: Santa, lights, markets, kids' activities and more.", "../", fold_past(xmas, today) + PAST_JS, issues, christmas=True))
     tg = open(os.path.join(ROOT, "thanksgiving.html"), encoding="utf-8").read()
     os.makedirs(os.path.join(OUT, "thanksgiving"))
     open(os.path.join(OUT, "thanksgiving", "index.html"), "w", encoding="utf-8").write(
@@ -483,7 +483,7 @@ def build_guides(issues):
             '<a href="../contact/index.html">Tell us</a>.</p></section>')
     os.makedirs(os.path.join(OUT, "guides"))
     open(os.path.join(OUT, "guides", "index.html"), "w", encoding="utf-8").write(
-        page("Brenham Guides", "Seasonal and evergreen guides for families in and around Brenham, TX.", "../", body, issues, guides=True))
+        page("Family Guides for Brenham, TX | Brenham Every Day", "Seasonal and evergreen guides for families in and around Brenham, TX.", "../", body, issues, guides=True))
 
 
 def spot_share(sp):
