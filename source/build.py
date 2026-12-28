@@ -143,6 +143,7 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
             <a href="{prefix}index.html">This week</a>
             <details class="wkmenu"><summary>Past weekends</summary><div class="wkdrop">{''.join(opts)}</div></details>
             <a href="{prefix}every-week/index.html">Every week in Brenham</a>
+            <a href="{prefix}things-to-do-with-kids/index.html">Things to do with kids</a>
             <a href="{prefix}christmas-break/index.html">Christmas break</a><a href="{prefix}new-years-eve/index.html">New Year&rsquo;s Eve</a><a href="{prefix}christmas/index.html">Christmas in Brenham</a>
             {'' if TODAY > TDAY_END else f'<a class="tday-link" href="{prefix}thanksgiving/index.html">Thanksgiving in Brenham</a>'}
             <a href="{prefix}guides/index.html"{' aria-current="page"' if guides else ''}>Guides</a>
@@ -446,6 +447,7 @@ def main():
 
 GUIDES = [
     ("christmas/index.html", "xmas", "Christmas in Brenham", "Every Christmas event around Brenham in one place: Santa, lights, parades, nativities and more."),
+    ("things-to-do-with-kids/index.html", "", "Things to do with kids", "Farms, parks, rainy-day spots and day trips around Brenham, with hours and prices, for babies through elementary school."),
     ("spotlights/index.html", "spot", "Local spotlights", "Small farms, makers and businesses around Brenham worth knowing."),
 ]
 
