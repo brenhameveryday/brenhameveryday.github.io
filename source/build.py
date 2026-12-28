@@ -401,7 +401,7 @@ def main():
             page(title, desc, "../", (i["body"] if i["past"] else fold_past(i["body"], today, int(i["start"][:4]), i["start"], i["end"])) + ("" if i["past"] else PAST_JS), issues, i, preview=i["draft"], pumpkins=i.get("scene_pumpkins", False), spooky=i.get("scene_spooky", False)))
     newest = issues_published(issues)[-1]
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(
-        page("Things to Do in Brenham, TX This Weekend | Brenham Every Day", "Family-friendly things to do in Brenham, TX and nearby towns this weekend: events, kids' activities, free fun and more. A fresh list every Wednesday.", "", (newest["body"] if newest["past"] else fold_past(newest["body"], today, int(newest["start"][:4]), newest["start"], newest["end"]) + PAST_JS) + spot_teaser(""),
+        page("Things to Do in Brenham, TX with Kids This Weekend | Brenham Every Day", "Family-friendly things to do in Brenham, TX and nearby towns this weekend: events, kids' activities, free fun and more. A fresh list every Wednesday.", "", (newest["body"] if newest["past"] else fold_past(newest["body"], today, int(newest["start"][:4]), newest["start"], newest["end"]) + PAST_JS) + spot_teaser(""),
              issues, newest, preview=newest["draft"], pumpkins=newest.get("scene_pumpkins", False), spooky=newest.get("scene_spooky", False)))
     about = open(os.path.join(ROOT, "about.html"), encoding="utf-8").read()
     os.makedirs(os.path.join(OUT, "about"))
