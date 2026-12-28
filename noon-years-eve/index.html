@@ -147,58 +147,6 @@
 
 <script>
 (function () {
-  var cards = document.querySelectorAll("article.card[data-f]");
-  if (!cards.length) return;
-  var opts = [["all","All picks"],["order","Order ahead"],["tday","Thanksgiving Day"],["kidsout","Kids out of school"],["giveback","Give back"],["shop","Shop small"],["kidevents","Kids events"],["santa","Santa"],["lights","Christmas lights"],["shopping","Shopping"],["nativity","Nativities"],["music","Music"],["kids","For kids"],["adults","For the adults"],["free","Free"],["outdoors","Outdoors"],["brenham","In Brenham"],["nearby","Nearby towns"]];
-  var have = {};
-  cards.forEach(function (c) { c.getAttribute("data-f").split(" ").forEach(function (t) { have[t] = 1; }); });
-  var bar = document.createElement("div");
-  bar.className = "filters"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Filter the picks");
-  bar.innerHTML = '<p class="filters-title">Show me</p>';
-  var row = document.createElement("div"); row.className = "filters-row"; bar.appendChild(row);
-  var note = document.createElement("p"); note.className = "filters-note"; note.hidden = true; bar.appendChild(note);
-  opts.forEach(function (o) {
-    if (o[0] !== "all" && !have[o[0]]) return;
-    var b = document.createElement("button"); b.type = "button"; b.textContent = o[1]; b.setAttribute("data-k", o[0]);
-    b.setAttribute("aria-pressed", o[0] === "all" ? "true" : "false");
-    b.addEventListener("click", function () { apply(o[0]); });
-    row.appendChild(b);
-  });
-  var first = document.getElementById("filters-here") || document.getElementById("weekend") || cards[0];
-  first.parentNode.insertBefore(bar, first);
-  // group each section heading with what follows it, up to the next h2
-  var groups = [], g = null;
-  // day sections may sit inside .dayblk wrappers (and past ones inside the "Already happened" box), so walk into those
-  function walk(parent) {
-    Array.prototype.forEach.call(parent.children, function (el) {
-      if (el.classList.contains("dayblk") || el.classList.contains("pastin")) { walk(el); return; }
-      if (el.classList.contains("pastblk")) { var pi = el.querySelector(".pastin"); if (pi) walk(pi); return; }
-      if (el.tagName === "H2") { g = { head: [el], cards: [], past: !!el.closest(".pastblk") }; groups.push(g); return; }
-      if (!g) return;
-      if (el.matches("article.card[data-f]")) g.cards.push(el); else if (!g.cards.length) g.head.push(el);
-    });
-  }
-  walk(document.querySelector("main"));
-  function apply(k) {
-    row.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-k") === k ? "true" : "false"); });
-    var shown = 0;
-    groups.forEach(function (gr) {
-      if (!gr.cards.length) return;
-      var n = 0;
-      gr.cards.forEach(function (c) {
-        var on = k === "all" || (" " + c.getAttribute("data-f") + " ").indexOf(" " + k + " ") > -1;
-        c.hidden = !on; if (on) n++;
-      });
-      gr.head.forEach(function (h) { if (!h.classList.contains("filters")) h.hidden = n === 0; });
-      if (!gr.past) shown += n;
-    });
-    note.hidden = k === "all";
-    note.textContent = k === "all" ? "" : shown + (shown === 1 ? " pick" : " picks") + " below. Tap All picks to see everything.";
-  }
-})();
-</script>
-<script>
-(function () {
   // weekend guide pages only (they have a Plan ahead section)
   var heads = document.querySelectorAll("main h2.dayh[id], main h2#ahead");
   var spot = document.getElementById("filters-here");
