@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Brenham Every Day//EN
+BEGIN:VEVENT
+UID:noon-years-eve-2026@brenhameveryday.com
+DTSTAMP:20261228T000000Z
+DTSTART:20261231T171500Z
+DTEND:20261231T181500Z
+SUMMARY:Noon Year's Eve for the littles
+LOCATION:Next to the playground at the library\, Brenham TX
+DESCRIPTION:Free. Snacks\, apple juice\, music and sidewalk chalk\, a bubble countdown at 12pm\, then a dance party. Hosted by Brenham Every Day. If anything changes we'll say so on Instagram: https://www.instagram.com/brenhameveryday/
+URL:https://brenhameveryday.com/noon-years-eve/
+END:VEVENT
+END:VCALENDAR
