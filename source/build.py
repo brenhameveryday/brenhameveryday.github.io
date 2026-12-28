@@ -410,7 +410,7 @@ def main():
     eat = open(os.path.join(ROOT, "eat-with-kids.html"), encoding="utf-8").read()
     os.makedirs(os.path.join(OUT, "eat-with-kids"))
     open(os.path.join(OUT, "eat-with-kids", "index.html"), "w", encoding="utf-8").write(
-        page("Where to Eat with Kids in Brenham, TX | Brenham Every Day", "The most family-friendly places to eat around Brenham, TX, checked by real parents.", "../", eat, issues))
+        page("Where to Eat with Kids", "The most family-friendly spots around Brenham, checked by real parents.", "../", eat, issues))
     ew = open(os.path.join(ROOT, "every-week.html"), encoding="utf-8").read()
     os.makedirs(os.path.join(OUT, "every-week"))
     open(os.path.join(OUT, "every-week", "index.html"), "w", encoding="utf-8").write(
