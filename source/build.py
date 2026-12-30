@@ -53,9 +53,9 @@ def bhform(href, label="Sign me up"):
 
 def footer_signup(form=True):
     """form=False: plain button (holiday pages already use the email form in their top box; one form per page)."""
-    gift = TODAY <= "2027-01-01"
+    gift = False  # Holiday Guide retired Dec 30 2026
     href = "https://brenhameveryday.beehiiv.com/subscribe?utm_source=footer"
-    small = ("Plus the free Brenham Holiday Guide, sent right away." if gift
+    small = ("Free every Wednesday morning." if gift
              else "Like a friend who knows what&rsquo;s going on&hellip; for the most part.")
     return ('<div class="signup"><h3>Get it in your inbox every Wednesday morning</h3>'
             + (bhform(href) if form else '<a class="btn" href="' + href + '" target="_blank" rel="noopener">Sign me up</a>')
@@ -63,9 +63,9 @@ def footer_signup(form=True):
 
 
 TG_TOP = '''<div class="signup tgsign">
-    <h3>Get the free Brenham Holiday Guide</h3>
-    ''' + bhform("https://brenhameveryday.beehiiv.com/subscribe?utm_source=holiday-guide", "Send me the holiday guide") + '''
-    <small>Every Christmas book-it-now date, December day by day, plus Christmas break and New Year&rsquo;s, on three printable pages. Free for subscribers, it lands in your inbox right away.</small>
+    <h3>Get our free weekly Brenham guide</h3>
+    ''' + bhform("https://brenhameveryday.beehiiv.com/subscribe?utm_source=weekly-guide", "Sign me up") + '''
+    <small>The best family things to do in and around Brenham, every Wednesday morning. Free, one email a week.</small>
   </div>'''
 SHOW_SPOTLIGHTS = True
 TODAY = datetime.date.today().isoformat()
@@ -457,14 +457,14 @@ SUB_URL = "https://brenhameveryday.beehiiv.com/subscribe?utm_source=subscribe-pa
 
 def build_subscribe(issues):
     """/subscribe: one-box signup page for bio links, DMs and Story stickers. Gift line runs through New Year's."""
-    gift = TODAY <= "2027-01-01"
+    gift = False  # Holiday Guide retired Dec 30 2026
     head = ('<p class="kicker">Free for subscribers</p><h2>Get the Brenham Holiday Guide</h2>'
             '<p class="lede">Every Christmas book-it-now date, December day by day, plus Christmas break and New Year&rsquo;s, on three printable pages. Sign up and it lands in your inbox right away.</p>'
             if gift else
             '<h2>Get the weekend guide <span class="s">every Wednesday morning</span></h2>')
     body = ('<section class="subpage">' + head +
             bhform(SUB_URL) +
-            '<p class="subnote"><b>Every Wednesday morning:</b> the best family things to do in and around Brenham, plus a few just for the grown-ups. One email a week.</p>'
+            '<p class="subnote"><b>Every Wednesday morning:</b> the best family things to do in and around Brenham, plus a few just for adults. One email a week.</p>'
             '<p class="subnote small">Like a friend who knows what&rsquo;s going on&hellip; for the most part.</p>'
             '<p class="subnote small"><a href="../index.html">See this weekend&rsquo;s guide</a></p></section>')
     os.makedirs(os.path.join(OUT, "subscribe"))

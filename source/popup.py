@@ -44,8 +44,8 @@ JS = """<script>(function () {
 
 
 def popup_html(today):
-    gift = today <= "2027-01-01"
-    head = "Get our weekly Brenham email (+ a free Holiday Guide)" if gift else "Get our weekly Brenham email"
+    gift = False  # Holiday Guide retired Dec 30 2026
+    head = "Get our weekly Brenham email" if gift else "Get our weekly Brenham email"
     sub = "The best family things to do in and around Brenham, every Wednesday morning."
     btn = "Sign me up"
     return ('<div class="nudge" id="nudge" role="dialog" aria-label="' + head + '">'
