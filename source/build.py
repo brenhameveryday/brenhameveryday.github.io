@@ -86,7 +86,10 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
         if i.get("draft"):
             label += " (preview)"
         cur_attr = ' aria-current="page"' if current is i else ""
-        opts.append(f'<a href="{prefix}{i["slug"]}/index.html"{cur_attr}>{html.escape(label)}</a>')
+        opts.append((current is i, f'<a href="{prefix}{i["slug"]}/index.html"{cur_attr}>{html.escape(label)}</a>'))
+    # Caroline 2026-12-30: short menu. Newest 4 weekends (+ the one you're on), then one link to the full list.
+    opts = [a for n, (is_cur, a) in enumerate(opts) if n < 4 or is_cur]
+    opts.append(f'<a class="wkall" href="{prefix}weekends/index.html">All past weekends</a>')
     specials = "".join(
         f'<a class="special" href="{prefix}{i["slug"]}/index.html">{html.escape(i["special"])}</a>'
         for i in issues if i.get("special") and not i.get("past"))
@@ -416,6 +419,13 @@ def main():
     os.makedirs(os.path.join(OUT, "every-week"))
     open(os.path.join(OUT, "every-week", "index.html"), "w", encoding="utf-8").write(
         page("Weekly Things to Do in Brenham, TX | Brenham Every Day", "The regulars: storytimes, game nights and live music that happen every week in Brenham, TX.", "../", ew, issues, weekly=True))
+    wk_rows = "".join(
+        f'<article class="card mini"><a class="rowlink" href="../{i["slug"]}/index.html"><span class="rt">{html.escape(i["label"].rsplit(", ", 1)[0])}</span><span class="rn"><b>{html.escape(i["title"])}</b><small>{html.escape(i["range"])}</small></span></a></article>'
+        for i in reversed(issues_published(issues)))
+    wk_body = '<section class="intro"><h2 style="margin-top:40px">Past <span class="s">weekends</span></h2><p>Every weekend guide we have sent, newest first.</p></section>' + wk_rows
+    os.makedirs(os.path.join(OUT, "weekends"))
+    open(os.path.join(OUT, "weekends", "index.html"), "w", encoding="utf-8").write(
+        page("Past Weekends in Brenham | Brenham Every Day", "Every weekend guide for Brenham, TX and nearby towns, newest first.", "../", wk_body, issues))
     privacy = open(os.path.join(ROOT, "privacy.html"), encoding="utf-8").read()
     os.makedirs(os.path.join(OUT, "privacy"))
     open(os.path.join(OUT, "privacy", "index.html"), "w", encoding="utf-8").write(
