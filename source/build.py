@@ -89,7 +89,7 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
         opts.append((current is i, f'<a href="{prefix}{i["slug"]}/index.html"{cur_attr}>{html.escape(label)}</a>'))
     # Caroline 2026-12-30: short menu. Newest 4 weekends (+ the one you're on), then one link to the full list.
     opts = [a for n, (is_cur, a) in enumerate(opts) if n < 4 or is_cur]
-    opts.append(f'<a class="wkall" href="{prefix}weekends/index.html">All past weekends</a>')
+    opts.append(f'<a class="wkall" href="{prefix}weekends/">All past weekends</a>')
     specials = "".join(
         f'<a class="special" href="{prefix}{i["slug"]}/index.html">{html.escape(i["special"])}</a>'
         for i in issues if i.get("special") and not i.get("past"))
@@ -137,23 +137,23 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
       <div class="toprow"><div class="when">{status}</div><div class="topsocial"><a href="https://www.instagram.com/brenhameveryday/" target="_blank" rel="noopener" aria-label="Instagram">{IG_ICON}</a><a href="{FB_URL}" target="_blank" rel="noopener" aria-label="Facebook">{FB_ICON}</a></div></div>
       <nav>
         {specials}
-        {'' if TODAY > TDAY_END else f'<a class="special tday" href="{prefix}thanksgiving/index.html"' + (' aria-current="page"' if thanks else '') + '>Thanksgiving</a>'}
-        <a class="special tw" href="{prefix}index.html"{' aria-current="page"' if (current is not None and current is issues_published(issues)[-1]) else ''}>This week</a>
-        <a class="special xmas" href="{prefix}christmas-break/index.html">Christmas break</a><a class="special xmas" href="{prefix}new-years-eve/index.html">New Year&rsquo;s Eve</a>
-        <a class="special wk" href="{prefix}every-week/index.html"{' aria-current="page"' if weekly else ''}>Every week</a>
+        {'' if TODAY > TDAY_END else f'<a class="special tday" href="{prefix}thanksgiving/"' + (' aria-current="page"' if thanks else '') + '>Thanksgiving</a>'}
+        <a class="special tw" href="{prefix}./"{' aria-current="page"' if (current is not None and current is issues_published(issues)[-1]) else ''}>This week</a>
+        <a class="special xmas" href="{prefix}christmas-break/">Christmas break</a><a class="special xmas" href="{prefix}new-years-eve/">New Year&rsquo;s Eve</a>
+        <a class="special wk" href="{prefix}every-week/"{' aria-current="page"' if weekly else ''}>Every week</a>
         <details class="menu"><summary>Menu</summary>
           <div class="menudrop">
-            <a href="{prefix}index.html">This week</a>
+            <a href="{prefix}./">This week</a>
             <details class="wkmenu"><summary>Past weekends</summary><div class="wkdrop">{''.join(opts)}</div></details>
-            <a href="{prefix}every-week/index.html">Every week in Brenham</a>
-            <a href="{prefix}things-to-do-with-kids/index.html">Things to do with kids</a>
-            <a href="{prefix}christmas-break/index.html">Christmas break</a><a href="{prefix}new-years-eve/index.html">New Year&rsquo;s Eve</a><a href="{prefix}christmas/index.html">Christmas in Brenham</a>
-            {'' if TODAY > TDAY_END else f'<a class="tday-link" href="{prefix}thanksgiving/index.html">Thanksgiving in Brenham</a>'}
-            <a href="{prefix}guides/index.html"{' aria-current="page"' if guides else ''}>Guides</a>
-            <a href="{prefix}spotlights/index.html">Local spotlights</a>
-            <a href="{prefix}contact/index.html?topic=event">Send us your event</a>
-            <a href="{prefix}about/index.html">About</a>
-            <a href="{prefix}contact/index.html">Contact</a>
+            <a href="{prefix}every-week/">Every week in Brenham</a>
+            <a href="{prefix}things-to-do-with-kids/">Things to do with kids</a>
+            <a href="{prefix}christmas-break/">Christmas break</a><a href="{prefix}new-years-eve/">New Year&rsquo;s Eve</a><a href="{prefix}christmas/">Christmas in Brenham</a>
+            {'' if TODAY > TDAY_END else f'<a class="tday-link" href="{prefix}thanksgiving/">Thanksgiving in Brenham</a>'}
+            <a href="{prefix}guides/"{' aria-current="page"' if guides else ''}>Guides</a>
+            <a href="{prefix}spotlights/">Local spotlights</a>
+            <a href="{prefix}contact/?topic=event">Send us your event</a>
+            <a href="{prefix}about/">About</a>
+            <a href="{prefix}contact/">Contact</a>
             <div class="menusocial"><a href="https://www.instagram.com/brenhameveryday/" target="_blank" rel="noopener" aria-label="Instagram">{IG_ICON}</a><a href="{FB_URL}" target="_blank" rel="noopener" aria-label="Facebook">{FB_ICON}</a></div>
             <a class="btn menusub" href="https://brenhameveryday.beehiiv.com/subscribe" target="_blank" rel="noopener">Get it every Wednesday morning</a>
           </div>
@@ -162,7 +162,7 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
       <p class="over" id="over" hidden></p>
     </div>
     <header class="mast">
-      <a class="logo" href="{prefix}index.html" aria-label="Brenham Every Day home"><span class="s">every</span><span class="b">BRENHAM</span><span class="s">day</span></a>{sleigh_svg() if christmas else ''}
+      <a class="logo" href="{prefix}./" aria-label="Brenham Every Day home"><span class="s">every</span><span class="b">BRENHAM</span><span class="s">day</span></a>{sleigh_svg() if christmas else ''}
       <p class="sub">The best of what's happening {'this Christmas season' if christmas else ('every week' if weekly else 'this weekend')} in and around Brenham</p>
       {issue_line}
     </header>
@@ -181,10 +181,10 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
     </div>
     <p>We check every pick against the venue or event page before it goes out, but plans change, especially with Texas weather. Double-check before you load up the truck.</p>
     <p>Covering Brenham and towns within about 30 miles, including Chappell Hill, Burton, Independence, Washington, Round Top, Bellville, Somerville, Hempstead and Navasota. Follow along on <a href="https://www.instagram.com/brenhameveryday/" target="_blank" rel="noopener">Instagram</a> and <a href="{FB_URL}" target="_blank" rel="noopener">Facebook</a>.</p>
-    <p>Hosting something? <a href="{prefix}contact/index.html?topic=event">Send us your event</a>.</p>
+    <p>Hosting something? <a href="{prefix}contact/?topic=event">Send us your event</a>.</p>
     <p class="love">I love Brenham, yes I do. I love Brenham, how &rsquo;bout you?</p>
     {'<p class="wild"><img src="' + prefix + 'img/bouquet.png" alt="" width="72" height="86">Made in wildflower country</p>' if SHOW_WILD else ''}
-    <p class="copy">&copy; 2026 Brenham Every Day. All rights reserved. <a href="{prefix}about/index.html#how-we-pick">Our picks are never for sale &middot; How we pick</a> &middot; <a href="{prefix}privacy/index.html">Privacy</a></p>
+    <p class="copy">&copy; 2026 Brenham Every Day. All rights reserved. <a href="{prefix}about/#how-we-pick">Our picks are never for sale &middot; How we pick</a> &middot; <a href="{prefix}privacy/">Privacy</a></p>
   </footer>
 </main>
 <script>
@@ -200,7 +200,7 @@ def page(title, description, prefix, body, issues, current=None, preview=False, 
     status.textContent = "Past issue";
     var next = issues.filter(function (i) {{ return i.end >= today && !i.draft; }})[0] || newest;
     if (next && next.slug !== cur) {{
-      over.innerHTML = 'This weekend is over. <a href="' + prefix + next.slug + '/index.html">Newest issue: ' + next.label.replace(/, \\d{{4}}$/, "") + "</a>";
+      over.innerHTML = 'This weekend is over. <a href="' + prefix + next.slug + '/">Newest issue: ' + next.label.replace(/, \\d{{4}}$/, "") + "</a>";
     }} else {{
       over.textContent = "This weekend is over. A new issue is on the way.";
     }}
@@ -476,7 +476,7 @@ def build_subscribe(issues):
             bhform(SUB_URL) +
             '<p class="subnote"><b>Every Wednesday morning:</b> the best family things to do in and around Brenham, plus a few just for adults. One email a week.</p>'
             '<p class="subnote small">Like a friend who knows what&rsquo;s going on&hellip; for the most part.</p>'
-            '<p class="subnote small"><a href="../index.html">See this weekend&rsquo;s guide</a></p></section>')
+            '<p class="subnote small"><a href="../">See this weekend&rsquo;s guide</a></p></section>')
     os.makedirs(os.path.join(OUT, "subscribe"))
     open(os.path.join(OUT, "subscribe", "index.html"), "w", encoding="utf-8").write(
         page("Free Brenham Holiday Guide" if gift else "Sign up for Brenham Every Day", "Every Christmas book-it-now date, December day by day, Christmas break and New Year's on three printable pages. Free for subscribers." if gift else "The best family things to do in and around Brenham, every Wednesday morning.", "../", body, issues, og_img=("share-holiday-guide.jpg?v=2" if gift else None), slim=True))
@@ -492,7 +492,7 @@ def build_guides(issues):
             f'<div class="guide-list">{cards}</div>'
             '<h3>Coming soon</h3>'
             '<p>Favorite playgrounds, rainy-day spots, coffee shops, and a new-to-Brenham guide. Got a favorite we should include? '
-            '<a href="../contact/index.html">Tell us</a>.</p></section>')
+            '<a href="../contact/">Tell us</a>.</p></section>')
     os.makedirs(os.path.join(OUT, "guides"))
     open(os.path.join(OUT, "guides", "index.html"), "w", encoding="utf-8").write(
         page("Family Guides for Brenham, TX | Brenham Every Day", "Seasonal and evergreen guides for families in and around Brenham, TX.", "../", body, issues, guides=True))
@@ -526,7 +526,7 @@ def spot_teaser(prefix=""):
     return (f'<section class="spot-teaser"><h2>Local <span class="s">spotlight</span></h2>'
             f'<a class="spot-card" href="{prefix}spotlights/{sp["slug"]}/index.html"><img src="{prefix}img/spotlights/{sp["slug"].split("-")[0]}/{sp["thumb"]}" alt="" loading="lazy">'
             f'<div><p class="kicker">{sp["town"]} · {sp["date"]}</p><h4>{sp["name"]}</h4><p>{sp["blurb"]}</p></div></a>'
-            f'<p class="more-spots"><a href="{prefix}spotlights/index.html">See all our local spotlights</a></p></section>')
+            f'<p class="more-spots"><a href="{prefix}spotlights/">See all our local spotlights</a></p></section>')
 
 
 def build_spotlights(issues):
@@ -555,7 +555,7 @@ def build_spotlights(issues):
             '<p>Every Thursday we shine a light on a small business, farm or maker around Brenham that we think you should know about. These are never ads, just places we love.</p>'
             f'<div class="spot-list">{cards}</div>'
             '<h3>Know a local business we should spotlight?</h3>'
-            '<p><a href="../contact/index.html?topic=spotlight">Send us a message</a> and tell us about them.</p></section>')
+            '<p><a href="../contact/?topic=spotlight">Send us a message</a> and tell us about them.</p></section>')
     open(os.path.join(OUT, "spotlights", "index.html"), "w", encoding="utf-8").write(
         page("Local Spotlights", "Small businesses, farms and makers around Brenham worth knowing.", "../", body, issues))
 
